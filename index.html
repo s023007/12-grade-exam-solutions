@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حل اختبار التحدي — مراجعة الزوايا والقطاعات</title>
+
+  <!-- خط عربي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --border: #dddddd;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf4ff;
+      --text: #1a202c;
+      --muted: #4a5568;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0.2rem 0;
+    }
+
+    header p {
+      margin: 0.1rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .note-box {
+      background: var(--accent-soft);
+      border: 1px solid #c3dafe;
+      border-radius: 0.75rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .note-box strong {
+      color: var(--accent);
+    }
+
+    .question {
+      background: var(--card);
+      border-radius: 0.9rem;
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.3rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .question-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .question-text {
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .solution-title {
+      margin: 0.8rem 0 0.4rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .method-title {
+      margin: 0.4rem 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .steps {
+      margin: 0;
+      padding-right: 1.2rem;
+      list-style-type: decimal;
+    }
+
+    .steps li {
+      margin-bottom: 0.3rem;
+    }
+
+    .answer-box {
+      margin-top: 0.7rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.6rem;
+      background: #f7fafc;
+      border: 1px dashed #cbd5e0;
+      font-weight: 700;
+    }
+
+    .separator {
+      border-top: 2px dotted #cbd5e0;
+      margin: 1.8rem 0;
+    }
+
+    .formula {
+      display: inline-block;
+      padding: 0.2rem 0.4rem;
+      background: #f7fafc;
+      border-radius: 0.4rem;
+      border: 1px dashed #e2e8f0;
+      font-size: 0.95rem;
+      margin: 0.15rem 0;
+    }
+
+    /* تنسيق الكسور بدون استخدام / في النص الظاهر */
+    .frac {
+      display: inline-block;
+      text-align: center;
+      vertical-align: middle;
+      margin: 0 0.1rem;
+    }
+
+    .frac .top {
+      display: block;
+      border-bottom: 1px solid #000;
+      padding: 0 0.2em 0.1em;
+      line-height: 1.2;
+    }
+
+    .frac .bottom {
+      display: block;
+      padding: 0.1em 0.2em 0;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 2rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>حل اختبار &laquo;التحدي&raquo; في الزوايا والقطاعات</h1>
+      <p>الحلول مرتبة باللغة العربية وباستخدام الأرقام الهندية</p>
+    </header>
+
+    <div class="note-box">
+      <strong>ملاحظات مهمة ⬅️</strong>
+      <br>
+      - تم استخدام الأرقام الهندية في جميع الحلول (١، ٢، ٣، ...).<br>
+      - تم تمثيل الكسور بصيغة بسط ومقام عن طريق تنسيق خاص للكسور بدون إظهار علامة القسمة في النص.<br>
+      - هذا الملف يحتوي على حلول الأسئلة من ١ إلى ١٧ من اختبار التحدي في وحدة القطاعات الدائرية.
+    </div>
+
+    <!-- السؤال ١ -->
+    <section class="question" id="q1">
+      <div class="question-header">
+        <div class="question-title">السؤال ١</div>
+        <div class="question-meta">تحويل من راديان إلى درجات</div>
+      </div>
+
+      <p class="question-text">
+        حوِّل الزاوية
+        <span class="formula">
+          <span class="frac">
+            <span class="top">٧π</span>
+            <span class="bottom">٤</span>
+          </span>
+        </span>
+        من الراديان إلى الدرجات.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+      <p>نستخدم العلاقة:</p>
+      <p class="formula">
+        ١٨٠ درجة ↔ π راديان
+      </p>
+      <p>إذن:</p>
+
+      <ol class="steps">
+        <li>
+          الزاوية بالدرجات تساوي:
+          <span class="formula">
+            الزاوية بالراديان
+            ×
+            <span class="frac">
+              <span class="top">١٨٠ درجة</span>
+              <span class="bottom">π</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نعوِّض:
+          <span class="formula">
+            <span class="frac">
+              <span class="top">٧π</span>
+              <span class="bottom">٤</span>
+            </span>
+            ×
+            <span class="frac">
+              <span class="top">١٨٠ درجة</span>
+              <span class="bottom">π</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نحذف π من البسط والمقام، فنحصل على:
+          <span class="formula">
+            <span class="frac">
+              <span class="top">٧ × ١٨٠ درجة</span>
+              <span class="bottom">٤</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نقسم ١٨٠ على ٤ ذهنيًا فنحصل على ٤٥ درجة، ثم:
+          <span class="formula">
+            ٧ × ٤٥ درجة = ٣١٥ درجة
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية: <strong>٣١٥ درجة</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ٢ -->
+    <section class="question" id="q2">
+      <div class="question-header">
+        <div class="question-title">السؤال ٢</div>
+        <div class="question-meta">تحويل من درجات إلى راديان</div>
+      </div>
+
+      <p class="question-text">
+        حوِّل الزاوية ٢٠ درجة إلى راديان، واكتُب الإجابة على صورة مضاعف لـ π.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <p>نستخدم العلاقة نفسها:</p>
+      <p class="formula">
+        ١٨٠ درجة ↔ π راديان
+      </p>
+
+      <ol class="steps">
+        <li>
+          الزاوية بالراديان تساوي:
+          <span class="formula">
+            الزاوية بالدرجات
+            ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">١٨٠ درجة</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نعوِّض ٢٠ درجة:
+          <span class="formula">
+            ٢٠ درجة
+            ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">١٨٠ درجة</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نُبسِّط الكسر:
+          <span class="formula">
+            ٢٠ من ١٨٠
+            =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٩</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            الزاوية بالراديان
+            =
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٩</span>
+            </span>
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٩</span>
+          </span>
+          راديان
+        </strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ٣ -->
+    <section class="question" id="q3">
+      <div class="question-header">
+        <div class="question-title">السؤال ٣</div>
+        <div class="question-meta">وتر من طول القوس والزاوية</div>
+      </div>
+
+      <p class="question-text">
+        في دائرة مركزها النقطة ب، طول القوس الأصغر أ ج يساوي ١٣٫٨ سم، وقياس الزاوية المركزية المقابلة له تقريبًا ٦٣٫٣ درجة.
+        أوجِد طول الوتر أ ج لأقرب منزلتين عشريتين.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <h4 class="method-title">الطريقة الأولى: باستخدام نصف الزاوية (جا)</h4>
+      <ol class="steps">
+        <li>
+          أولًا نحول الزاوية من درجات إلى راديان:
+          <br>
+          <span class="formula">
+            θ بالدرجات = ٦٣٫٣ درجة
+          </span>
+          <br>
+          <span class="formula">
+            θ بالراديان
+            =
+            ٦٣٫٣ درجة
+            ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">١٨٠ درجة</span>
+            </span>
+          </span>
+        </li>
+
+        <li>
+          طول القوس s مرتبط بنصف القطر نق والزاوية θ بالعلاقة:
+          <br>
+          <span class="formula">
+            s = نق × θ
+          </span>
+          <br>
+          ومنه:
+          <span class="formula">
+            نق
+            =
+            <span class="frac">
+              <span class="top">s</span>
+              <span class="bottom">θ</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">١٣٫٨</span>
+              <span class="bottom">θ</span>
+            </span>
+          </span>
+        </li>
+
+        <li>
+          طول الوتر في دائرة يمكن إيجاده من القانون:
+          <br>
+          <span class="formula">
+            الوتر = ٢ نق × جا
+            (
+            <span class="frac">
+              <span class="top">θ</span>
+              <span class="bottom">٢</span>
+            </span>
+            )
+          </span>
+        </li>
+
+        <li>
+          بالتعويض العددي (باستخدام الآلة الحاسبة لجا الزاوية ونق):
+          <br>
+          نجد تقريبًا أن:
+          <span class="formula">
+            الوتر ≈ ١٣٫١١ سم
+          </span>
+        </li>
+      </ol>
+
+      <h4 class="method-title">الطريقة الثانية: باستخدام جتا (صيغة أخرى)</h4>
+      <p class="small-note">
+        هذه الطريقة تفيد في ربط الوتر بنصف القطر مباشرة.
+      </p>
+      <ol class="steps">
+        <li>
+          في المثلث أ ب ج (حيث ب مركز الدائرة)، المثلث متساوي الساقين، وزواياه عند أ وج تساوي:
+          <span class="formula">
+            <span class="frac">
+              <span class="top">θ</span>
+              <span class="bottom">٢</span>
+            </span>
+          </span>
+          لكل منهما.
+        </li>
+        <li>
+          يمكن كتابة الوتر بالعلاقة:
+          <br>
+          <span class="formula">
+            الوتر
+            =
+            √(
+            ٢ نق²
+            ×
+            (١ − جتا θ)
+            )
+          </span>
+        </li>
+        <li>
+          نحسب نق من العلاقة
+          <span class="formula">s = نق × θ</span> كما سبق،
+          ثم نحسب:
+          <span class="formula">جتا θ</span>
+          بالآلة الحاسبة، ونطبِّق القانون.
+        </li>
+        <li>
+          في النهاية نحصل على نفس القيمة تقريبًا:
+          <span class="formula">
+            الوتر ≈ ١٣٫١١ سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية (لأقرب منزلتين عشريتين):
+        <strong>١٣٫١١ سم تقريبًا</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ٥ -->
+    <section class="question" id="q5">
+      <div class="question-header">
+        <div class="question-title">السؤال ٥</div>
+        <div class="question-meta">قطاع دائري: حساب المساحة من المحيط ونق</div>
+      </div>
+
+      <p class="question-text">
+        في قطاع دائري، محيط القطاع يساوي ١٨ سم، وطول نصف قطر الدائرة يساوي ٥ سم.
+        أوجِد مساحة هذا القطاع.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <h4 class="method-title">الخطوة ١: إيجاد طول القوس</h4>
+      <ol class="steps">
+        <li>
+          محيط القطاع يساوي:
+          <br>
+          <span class="formula">
+            محيط القطاع = طول القوس + ٢ نق
+          </span>
+        </li>
+        <li>
+          بالتعويض:
+          <span class="formula">
+            ١٨ = طول القوس + ٢ × ٥
+          </span>
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            طول القوس = ١٨ − ١٠ = ٨ سم
+          </span>
+        </li>
+      </ol>
+
+      <h4 class="solution-title">الخطوة ٢: حساب مساحة القطاع</h4>
+      <p>مساحة القطاع بدلالة طول القوس:</p>
+      <p class="formula">
+        مساحة القطاع
+        =
+        <span class="frac">
+          <span class="top">١</span>
+          <span class="bottom">٢</span>
+        </span>
+        × نق × طول القوس
+      </p>
+
+      <ol class="steps">
+        <li>
+          بالتعويض:
+          <span class="formula">
+            مساحة القطاع
+            =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٥ × ٨
+          </span>
+        </li>
+        <li>
+          نحسب:
+          <span class="formula">
+            مساحة القطاع = ٢٠ سم²
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>مساحة القطاع = ٢٠ سم²</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ٦ -->
+    <section class="question" id="q6">
+      <div class="question-header">
+        <div class="question-title">السؤال ٦</div>
+        <div class="question-meta">محيط قطاع دائري من نق و θ</div>
+      </div>
+
+      <p class="question-text">
+        في الرسم، قطاع دائري نصف قطره ٥ سم، وقياس زاويته المركزية تقريبًا ١٫٣ راديان.
+        أوجِد محيط هذا القطاع لأقرب جزء من عشرة.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <h4 class="method-title">الخطوة ١: حساب طول القوس</h4>
+      <ol class="steps">
+        <li>
+          طول القوس في دائرة:
+          <br>
+          <span class="formula">
+            طول القوس s = نق × θ
+          </span>
+        </li>
+        <li>
+          بالتعويض:
+          <span class="formula">
+            s = ٥ × ١٫٣ ≈ ٦٫٥ سم
+          </span>
+        </li>
+      </ol>
+
+      <h4 class="solution-title">الخطوة ٢: حساب محيط القطاع</h4>
+      <ol class="steps">
+        <li>
+          محيط القطاع:
+          <span class="formula">
+            محيط القطاع = ٢ نق + طول القوس
+          </span>
+        </li>
+        <li>
+          بالتعويض:
+          <span class="formula">
+            محيط القطاع = ٢ × ٥ + ٦٫٥ = ١٦٫٥ سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية (تقريبًا):
+        <strong>١٦٫٥ سم</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ٧ -->
+    <section class="question" id="q7">
+      <div class="question-header">
+        <div class="question-title">السؤال ٧</div>
+        <div class="question-meta">مساحة قطاع معطاة وزاويته بالراديان</div>
+      </div>
+
+      <p class="question-text">
+        مساحة قطاع دائري تساوي
+        <span class="formula">١٠π سم²</span>، وقياس زاويته المركزية يساوي
+        <span class="formula">
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٥</span>
+          </span>
+          راديان
+        </span>.
+        أوجِد طول نصف قطر الدائرة.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <h4 class="method-title">الطريقة المباشرة: من قانون مساحة القطاع</h4>
+      <p>مساحة القطاع عندما تكون الزاوية بالراديان تُعطى بالعلاقة:</p>
+      <p class="formula">
+        مساحة القطاع
+        =
+        <span class="frac">
+          <span class="top">١</span>
+          <span class="bottom">٢</span>
+        </span>
+        × نق² × θ
+      </p>
+
+      <ol class="steps">
+        <li>
+          نعوِّض:
+          <br>
+          <span class="formula">
+            ١٠π
+            =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × نق²
+            ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٥</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نضرب
+          <span class="frac">
+            <span class="top">١</span>
+            <span class="bottom">٢</span>
+          </span>
+          في
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٥</span>
+          </span>
+          فنحصل على:
+          <br>
+          <span class="formula">
+            مساحة القطاع
+            =
+            نق²
+            ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">١٠</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            ١٠π
+            =
+            نق²
+            ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">١٠</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نقسم الطرفين على
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">١٠</span>
+          </span>:
+          <br>
+          <span class="formula">
+            نق² = ١٠π ×
+            <span class="frac">
+              <span class="top">١٠</span>
+              <span class="bottom">π</span>
+            </span>
+            = ١٠٠
+          </span>
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            نق = √١٠٠ = ١٠ سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>نق = ١٠ سم</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ٨ -->
+    <section class="question" id="q8">
+      <div class="question-header">
+        <div class="question-title">السؤال ٨</div>
+        <div class="question-meta">إيجاد الزاوية من مساحة القطاع ونصف القطر</div>
+      </div>
+
+      <p class="question-text">
+        مساحة قطاع دائري تساوي
+        <span class="formula">١٢π سم²</span>
+        في دائرة نصف قطرها ١٢ سم.
+        أوجِد قياس الزاوية المركزية θ بالراديان على صورة مضاعف لـ π.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <p>نستخدم قانون مساحة القطاع بالراديان:</p>
+      <p class="formula">
+        مساحة القطاع
+        =
+        <span class="frac">
+          <span class="top">١</span>
+          <span class="bottom">٢</span>
+        </span>
+        × نق² × θ
+      </p>
+
+      <ol class="steps">
+        <li>
+          بالتعويض:
+          <br>
+          <span class="formula">
+            ١٢π
+            =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ١٢² × θ
+          </span>
+        </li>
+        <li>
+          نحسب ١٢²:
+          <span class="formula">
+            ١٢² = ١٤٤
+          </span>
+          إذن:
+          <br>
+          <span class="formula">
+            ١٢π
+            =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ١٤٤ × θ
+          </span>
+        </li>
+        <li>
+          نصف ١٤٤ يساوي ٧٢، إذن:
+          <span class="formula">
+            ١٢π = ٧٢ θ
+          </span>
+        </li>
+        <li>
+          نكتب θ:
+          <span class="formula">
+            θ
+            =
+            <span class="frac">
+              <span class="top">١٢π</span>
+              <span class="bottom">٧٢</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          نُبسِّط الكسر:
+          <br>
+          نقسم البسط والمقام على ١٢:
+          <span class="formula">
+            <span class="frac">
+              <span class="top">١٢π</span>
+              <span class="bottom">٧٢</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٦</span>
+            </span>
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>
+          θ
+          =
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٦</span>
+          </span>
+          راديان
+        </strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- ========================= -->
+    <!-- السؤال ٩                  -->
+    <!-- ========================= -->
+    <section class="question" id="q9">
+      <div class="question-header">
+        <div class="question-title">السؤال ٩</div>
+        <div class="question-meta">مماس لدائرة وطول القوس</div>
+      </div>
+
+      <p class="question-text">
+        يوضّح الشكل دائرة مركزها ب. طول القوس الأصغر أ ل يساوي ٣٫٦ سم،
+        وقياس الزاوية هـ = ∠ل ب أ يساوي ١٫٢ راديان.
+        النقطة ل تقع على نصف القطر ب ج بحيث أن ب ل نصف قطر للدائرة،
+        وطول القطعة ب ج يساوي ٥ سم. أوجِد طول ل ج.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <h4 class="method-title">الخطوة ١: إيجاد نصف قطر الدائرة نق</h4>
+      <ol class="steps">
+        <li>
+          طول القوس عندما تكون الزاوية بالراديان:
+          <span class="formula">طول القوس = نق × هـ</span>
+        </li>
+        <li>
+          نعوِّض:
+          <span class="formula">٣٫٦ = نق × ١٫٢</span>
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            نق = ٣٫٦ على ١٫٢ = ٣ سم
+          </span>
+          وبالتالي:
+          <span class="formula">ب أ = ب ل = ٣ سم</span>.
+        </li>
+      </ol>
+
+      <h4 class="solution-title">الخطوة ٢: إيجاد طول ل ج</h4>
+      <ol class="steps">
+        <li>
+          ب ج = ٥ سم وعلى نفس الخط تقع النقطة ل بين ب وج حيث ب ل = ٣ سم.
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            ل ج = ب ج − ب ل = ٥ − ٣ = ٢ سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية: <strong>طول ل ج = ٢ سم</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١٠ -->
+    <section class="question" id="q10">
+      <div class="question-header">
+        <div class="question-title">السؤال ١٠</div>
+        <div class="question-meta">محيط قطاع دائري من نق وزاوية بالراديان</div>
+      </div>
+
+      <p class="question-text">
+        يبيّن الشكل قطاعًا دائريًا من دائرة مركزها م.
+        نصف القطر م ب = م س = ٧ سم،
+        وقياس الزاوية المركزية هـ يساوي ١٫٣٨ راديان.
+        أوجِد محيط هذا القطاع الدائري لأقرب جزء من عشرة.
+      </p>
+
+      <h3 class="solution-title">الحل</h3>
+
+      <h4 class="method-title">الخطوة ١: حساب طول القوس</h4>
+      <ol class="steps">
+        <li>
+          طول القوس:
+          <span class="formula">
+            s = نق × هـ = ٧ × ١٫٣٨ ≈ ٩٫٦٦ سم
+          </span>
+        </li>
+      </ol>
+
+      <h4 class="solution-title">الخطوة ٢: حساب محيط القطاع</h4>
+      <ol class="steps">
+        <li>
+          محيط القطاع =
+          <span class="formula">
+            ٢ نق + s = ٢ × ٧ + ٩٫٦٦ = ٢٣٫٦٦ سم
+          </span>
+        </li>
+        <li>
+          بالتقريب لأقرب جزء من عشرة:
+          <span class="formula">
+            محيط القطاع ≈ ٢٣٫٧ سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية: <strong>محيط القطاع ≈ ٢٣٫٧ سم</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١١ -->
+    <section class="question" id="q11">
+      <div class="question-header">
+        <div class="question-title">السؤال ١١</div>
+        <div class="question-meta">وتر معروف في قطاع دائري — أكثر من طريقة</div>
+      </div>
+
+      <p class="question-text">
+        في قطاع دائري مركزه م، نصف القطر م أ = م ج = ٦ سم،
+        وطول الوتر أ ج يساوي ٦√٣ سم.
+        أوجِد محيط هذا القطاع.
+      </p>
+
+      <h3 class="solution-title">الطريقة الأولى: من قانون الوتر</h3>
+      <ol class="steps">
+        <li>
+          في دائرة:
+          <span class="formula">
+            الوتر = ٢ نق × جا
+            (
+            <span class="frac">
+              <span class="top">هـ</span>
+              <span class="bottom">٢</span>
+            </span>
+            )
+          </span>
+        </li>
+        <li>
+          نعوِّض:
+          <span class="formula">
+            ٦√٣ = ٢ × ٦ × جا
+            (
+            <span class="frac">
+              <span class="top">هـ</span>
+              <span class="bottom">٢</span>
+            </span>
+            )
+          </span>
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            جا
+            (
+            <span class="frac">
+              <span class="top">هـ</span>
+              <span class="bottom">٢</span>
+            </span>
+            )
+            =
+            <span class="frac">
+              <span class="top">√٣</span>
+              <span class="bottom">٢</span>
+            </span>
+          </span>
+          أي
+          <span class="formula">
+            <span class="frac">
+              <span class="top">هـ</span>
+              <span class="bottom">٢</span>
+            </span>
+            = ٦٠ درجة ⇒ هـ = ١٢٠ درجة
+          </span>
+          (أي
+          <span class="frac">
+            <span class="top">٢π</span>
+            <span class="bottom">٣</span>
+          </span>
+          راديان).
+        </li>
+        <li>
+          طول القوس =
+          <span class="formula">
+            (هـ على ٣٦٠ درجة) × محيط الدائرة
+          </span>
+          حيث محيط الدائرة = ٢π × ٦ = ١٢π.
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            طول القوس =
+            <span class="frac">
+              <span class="top">١٢٠</span>
+              <span class="bottom">٣٦٠</span>
+            </span>
+            × ١٢π = ٤π سم
+          </span>
+        </li>
+        <li>
+          محيط القطاع =
+          <span class="formula">
+            ٢ نق + طول القوس = ٢ × ٦ + ٤π = ١٢ + ٤π سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="separator"></div>
+
+      <h3 class="solution-title">الطريقة الثانية: باستخدام قانون جيب التمام</h3>
+      <ol class="steps">
+        <li>
+          في المثلث أ م ج:
+          <span class="formula">
+            (أ ج)² = (م أ)² + (م ج)² − ٢ م أ م ج جتا هـ
+          </span>
+        </li>
+        <li>
+          نعوِّض:
+          <span class="formula">
+            (٦√٣)² = ٦² + ٦² − ٢ × ٦ × ٦ × جتا هـ
+          </span>
+          أي:
+          <span class="formula">
+            ١٠٨ = ٧٢ − ٧٢ جتا هـ
+          </span>
+        </li>
+        <li>
+          ننقل ٧٢ إلى الطرف الآخر:
+          <span class="formula">
+            ٧٢ جتا هـ = ٧٢ − ١٠٨ = −٣٦ ⇒ جتا هـ = −
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+          </span>
+          ومنه هـ = ١٢٠ درجة كما في الطريقة الأولى.
+        </li>
+        <li>
+          نستخدم نفس خطوات طول القوس ثم المحيط لنحصل على:
+          <span class="formula">
+            محيط القطاع = ١٢ + ٤π سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية: <strong>محيط القطاع = ١٢ + ٤π سم</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١٢ -->
+    <section class="question" id="q12">
+      <div class="question-header">
+        <div class="question-title">السؤال ١٢</div>
+        <div class="question-meta">إيجاد قطر الدائرة من طول القوس والزاوية بالراديان</div>
+      </div>
+
+      <p class="question-text">
+        في دائرة مركزها و، طول القوس المقابل للزاوية هـ يساوي ٩ سم،
+        وقياس هـ يساوي ١٫٨ راديان. أوجِد طول قطر الدائرة.
+      </p>
+
+      <h3 class="solution-title">الطريقة الأولى: القانون المباشر</h3>
+      <ol class="steps">
+        <li>
+          طول القوس:
+          <span class="formula">
+            s = نق × هـ
+          </span>
+        </li>
+        <li>
+          نعوِّض:
+          <span class="formula">
+            ٩ = نق × ١٫٨ ⇒ نق = ٩ على ١٫٨ = ٥ سم
+          </span>
+        </li>
+        <li>
+          قطر الدائرة =
+          <span class="formula">
+            ٢ × نق = ١٠ سم
+          </span>
+        </li>
+      </ol>
+
+      <div class="separator"></div>
+
+      <h3 class="solution-title">الطريقة الثانية: من نسبة المحيط</h3>
+      <ol class="steps">
+        <li>
+          طول القوس =
+          <span class="formula">
+            (هـ على ٢π) × محيط الدائرة
+          </span>
+        </li>
+        <li>
+          نفرض أن محيط الدائرة = م، إذن:
+          <span class="formula">
+            ٩ = (١٫٨ على ٢π) × م ⇒ م = ١٠π
+          </span>
+        </li>
+        <li>
+          لكن محيط الدائرة =
+          <span class="formula">
+            ٢π × نق ⇒ ٢π نق = ١٠π ⇒ نق = ٥ سم
+          </span>
+          ومنه القطر = ١٠ سم.
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية: <strong>طول قطر الدائرة = ١٠ سم</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١٣ -->
+    <section class="question" id="q13">
+      <div class="question-header">
+        <div class="question-title">السؤال ١٣</div>
+        <div class="question-meta">مساحة منطقة مظللة من مثلث متطابق الضلعين وقطاع دائري</div>
+      </div>
+
+      <p class="question-text">
+        يوضّح الشكل مثلث أ ب ج متطابقي الضلعين حيث أ ب = أ ج = ٧ سم،
+        وقياس الزاوية عند ب هو
+        <span class="formula">
+          ق (أ ب ج) =
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٦</span>
+          </span>
+          راديان
+        </span>.
+        أ ب وتر لقطاع دائري في دائرة مركزها ب، والقطاع يقع داخل المثلث بين أ وب وو.
+        المنطقة المظللة هي الجزء الداكن داخل المثلث وخارج هذا القطاع.
+        أوجِد مساحة المنطقة المظللة.
+      </p>
+
+      <h3 class="solution-title">الطريقة الأولى: مساحة المثلث من ضلعين والزاوية المحصورة</h3>
+      <ol class="steps">
+        <li>
+          الزاويتان عند ب وج متساويتان =
+          <span class="formula">
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٦</span>
+            </span>
+          </span>.
+        </li>
+        <li>
+          الزاوية عند أ:
+          <span class="formula">
+            ق(أ) = π −
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٦</span>
+            </span>
+            −
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٦</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">٢π</span>
+              <span class="bottom">٣</span>
+            </span>
+          </span>
+          (أي ١٢٠ درجة).
+        </li>
+        <li>
+          مساحة المثلث:
+          <span class="formula">
+            مساحة المثلث =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٧ × ٧ × جا
+            (
+            <span class="frac">
+              <span class="top">٢π</span>
+              <span class="bottom">٣</span>
+            </span>
+            )
+            =
+            <span class="frac">
+              <span class="top">٤٩√٣</span>
+              <span class="bottom">٤</span>
+            </span>
+            سم²
+          </span>
+        </li>
+        <li>
+          مساحة القطاع أ ب و (نق = ٧ ، هـ =
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٦</span>
+          </span>):
+          <span class="formula">
+            مساحة القطاع =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٧² ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٦</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">٤٩π</span>
+              <span class="bottom">١٢</span>
+            </span>
+            سم²
+          </span>
+        </li>
+        <li>
+          مساحة المظلّل =
+          <span class="formula">
+            مساحة المثلث − مساحة القطاع =
+            <span class="frac">
+              <span class="top">٤٩√٣</span>
+              <span class="bottom">٤</span>
+            </span>
+            −
+            <span class="frac">
+              <span class="top">٤٩π</span>
+              <span class="bottom">١٢</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">٤٩(٣√٣ − π)</span>
+              <span class="bottom">١٢</span>
+            </span>
+            سم²
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>
+          مساحة المنطقة المظللة =
+          <span class="frac">
+            <span class="top">٤٩(٣√٣ − π)</span>
+            <span class="bottom">١٢</span>
+          </span>
+          سم²
+        </strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١٤ -->
+    <section class="question" id="q14">
+      <div class="question-header">
+        <div class="question-title">السؤال ١٤</div>
+        <div class="question-meta">مثلث قائم وقطاع دائري داخلَه</div>
+      </div>
+
+      <p class="question-text">
+        يبيّن الشكل القطاع الدائري ل ب ج من دائرة مركزها ب ونصف قطرها ٦ سم،
+        وقياس زاوية هذا القطاع يساوي
+        <span class="formula">
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٣</span>
+          </span>
+          راديان
+        </span>.
+        المثلث أ ب ج قائم الزاوية في ج، وطول أ ج يساوي ٦√٣ سم.
+        المنطقة المظللة هي الجزء من المثلث أ ب ج الواقع خارج القطاع ل ب ج.
+        أوجِد مساحة المنطقة المظللة بدلالة π.
+      </p>
+
+      <h3 class="solution-title">الخطوة الأولى: مساحة المثلث أ ب ج</h3>
+      <ol class="steps">
+        <li>
+          في المثلث القائم أ ب ج نأخذ أ ج قاعدة وب ج ارتفاعًا، حيث ب ج = ٦ سم.
+        </li>
+        <li>
+          مساحة المثلث =
+          <span class="formula">
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × أ ج × ب ج =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٦√٣ × ٦ = ١٨√٣ سم²
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="solution-title">الخطوة الثانية: مساحة القطاع ل ب ج</h3>
+      <ol class="steps">
+        <li>
+          نق = ٦ سم ، هـ =
+          <span class="frac">
+            <span class="top">π</span>
+            <span class="bottom">٣</span>
+          </span>
+          راديان.
+        </li>
+        <li>
+          مساحة القطاع =
+          <span class="formula">
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × نق² × هـ =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٣٦ ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٣</span>
+            </span>
+            = ٦π سم²
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="solution-title">الخطوة الثالثة: مساحة المنطقة المظللة</h3>
+      <p class="formula">
+        مساحة المظللة = مساحة المثلث − مساحة القطاع = ١٨√٣ − ٦π سم²
+      </p>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>مساحة المنطقة المظللة = ١٨√٣ − ٦π سم²</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١٥ (تقدير بناءً على نصف دائرة وقطاع) -->
+    <section class="question" id="q15">
+      <div class="question-header">
+        <div class="question-title">السؤال ١٥</div>
+        <div class="question-meta">قطاع في نصف دائرة — أكثر من طريقة</div>
+      </div>
+
+      <p class="question-text">
+        في نصف دائرة مركزها ب ونصف قطرها ٦ سم، الزاوية عند ب بين الشعاع ب أ والشعاع ب ج
+        تساوي
+        <span class="formula">
+          <span class="frac">
+            <span class="top">٣π</span>
+            <span class="bottom">٤</span>
+          </span>
+          راديان
+        </span>.
+        النقطة ل تقع على امتداد القطر بحيث يشكل مع أ وب قطاعًا دائريًا داخل نصف الدائرة.
+        أوجِد مساحة القطاع ل ب أ بدلالة π.
+      </p>
+
+      <h3 class="solution-title">الطريقة الأولى: من الزاوية مباشرة</h3>
+      <ol class="steps">
+        <li>
+          الزاوية المستقيمة عند ب (القطر) تساوي:
+          <span class="formula">π راديان</span>.
+        </li>
+        <li>
+          الزاوية المطلوبة للقطاع:
+          <span class="formula">
+            هـ₁ = π −
+            <span class="frac">
+              <span class="top">٣π</span>
+              <span class="bottom">٤</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٤</span>
+            </span>
+          </span>
+        </li>
+        <li>
+          مساحة القطاع ل ب أ =
+          <span class="formula">
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × نق² × هـ₁
+            =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٣٦ ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٤</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">٩π</span>
+              <span class="bottom">٢</span>
+            </span>
+            سم²
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="solution-title">الطريقة الثانية: نصف دائرة − قطاع آخر</h3>
+      <ol class="steps">
+        <li>
+          مساحة نصف الدائرة =
+          <span class="formula">
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × π × ٦² = ١٨π سم²
+          </span>
+        </li>
+        <li>
+          مساحة القطاع ب أ ج (زاويته
+          <span class="frac">
+            <span class="top">٣π</span>
+            <span class="bottom">٤</span>
+          </span>):
+          <span class="formula">
+            =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٣٦ ×
+            <span class="frac">
+              <span class="top">٣π</span>
+              <span class="bottom">٤</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">٢٧π</span>
+              <span class="bottom">٤</span>
+            </span>
+            سم²
+          </span>
+        </li>
+        <li>
+          إذن مساحة القطاع ل ب أ =
+          <span class="formula">
+            ١٨π −
+            <span class="frac">
+              <span class="top">٢٧π</span>
+              <span class="bottom">٤</span>
+            </span>
+            =
+            <span class="frac">
+              <span class="top">٩π</span>
+              <span class="bottom">٢</span>
+            </span>
+            سم²
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>
+          مساحة القطاع ل ب أ =
+          <span class="frac">
+            <span class="top">٩π</span>
+            <span class="bottom">٢</span>
+          </span>
+          سم²
+        </strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١٦ -->
+    <section class="question" id="q16">
+      <div class="question-header">
+        <div class="question-title">السؤال ١٦</div>
+        <div class="question-meta">دائرتان لهما نفس المركز — طول أ ج</div>
+      </div>
+
+      <p class="question-text">
+        يبيّن الشكل دائرتين لهما نفس المركز م، وقياس الزاوية المركزية هـ يساوي ٢٫٣ راديان.
+        طول القوس أ ب في الدائرة الداخلية يساوي ١٨٫٤ سم،
+        وطول القوس ج و في الدائرة الخارجية يساوي ٢٧٫٦ سم.
+        أوجِد طول أ ج.
+      </p>
+
+      <h3 class="solution-title">الطريقة الأولى: حساب نصفي القطر مباشرة</h3>
+      <ol class="steps">
+        <li>
+          للدائرة الداخلية:
+          <span class="formula">
+            ١٨٫٤ = نق₁ × ٢٫٣ ⇒ نق₁ = ١٨٫٤ على ٢٫٣ = ٨ سم
+          </span>
+        </li>
+        <li>
+          للدائرة الخارجية:
+          <span class="formula">
+            ٢٧٫٦ = نق₂ × ٢٫٣ ⇒ نق₂ = ٢٧٫٦ على ٢٫٣ = ١٢ سم
+          </span>
+        </li>
+        <li>
+          بما أن أ على الدائرة الداخلية وج على الدائرة الخارجية وعلى نفس الشعاع:
+          <span class="formula">
+            أ ج = نق₂ − نق₁ = ١٢ − ٨ = ٤ سم
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="solution-title">الطريقة الثانية: من نسبة الأطوال</h3>
+      <ol class="steps">
+        <li>
+          لأن الزاوية نفسها، فإن:
+          <span class="formula">
+            (أ ب على ج و) = (نق₁ على نق₂)
+          </span>
+        </li>
+        <li>
+          <span class="formula">
+            ١٨٫٤ على ٢٧٫٦ =
+            <span class="frac">
+              <span class="top">٢</span>
+              <span class="bottom">٣</span>
+            </span>
+          </span>
+          تقريبًا، فينتج:
+          <span class="formula">
+            نق₁ : نق₂ = ٢ : ٣
+          </span>.
+        </li>
+        <li>
+          نأخذ نق₁ = ٢ك ، نق₂ = ٣ك.
+          من
+          <span class="formula">
+            ١٨٫٤ = ٢ك × ٢٫٣ ⇒ ك = ٤
+          </span>
+          فنحصل على نق₁ = ٨ ، نق₂ = ١٢ ⇒ أ ج = ٤ سم كما سبق.
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية: <strong>طول أ ج = ٤ سم</strong>.
+      </div>
+    </section>
+
+    <div class="separator"></div>
+
+    <!-- السؤال ١٧ -->
+    <section class="question" id="q17">
+      <div class="question-header">
+        <div class="question-title">السؤال ١٧</div>
+        <div class="question-meta">قطاع دائري ناقص مثلث قائم (منطقة مظللة)</div>
+      </div>
+
+      <p class="question-text">
+        في دائرة مركزها ك، يوجد مثلث ب ك م قائم الزاوية في ك كما في الشكل.
+        مساحة هذا المثلث القائم داخل الدائرة تساوي ٣٢ سم².
+        المنطقة المظللة هي الجزء المحصور بين القوس والوتر في أسفل الدائرة.
+        أوجِد مساحة المنطقة المظللة لأقرب جزء من عشرة.
+      </p>
+
+      <h3 class="solution-title">الخطوة الأولى: إيجاد نصف القطر نق</h3>
+      <ol class="steps">
+        <li>
+          ضلعا المثلث القائم المجاوران للزاوية القائمة هما نصفي القطر، أي طول كل منهما نق.
+        </li>
+        <li>
+          مساحة المثلث القائم:
+          <span class="formula">
+            مساحة المثلث =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × نق × نق =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            نق²
+          </span>
+          وهذه تساوي ٣٢.
+        </li>
+        <li>
+          إذن:
+          <span class="formula">
+            نق² على ٢ = ٣٢ ⇒ نق² = ٦٤ ⇒ نق = ٨ سم
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="solution-title">الخطوة الثانية: مساحة القطاع القائم</h3>
+      <ol class="steps">
+        <li>
+          الزاوية المركزية القائمة =
+          <span class="formula">
+            ٩٠ درجة =
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٢</span>
+            </span>
+            راديان
+          </span>
+        </li>
+        <li>
+          مساحة القطاع =
+          <span class="formula">
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × نق² × هـ =
+            <span class="frac">
+              <span class="top">١</span>
+              <span class="bottom">٢</span>
+            </span>
+            × ٦٤ ×
+            <span class="frac">
+              <span class="top">π</span>
+              <span class="bottom">٢</span>
+            </span>
+            = ١٦π سم²
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="solution-title">الخطوة الثالثة: مساحة المنطقة المظللة</h3>
+      <ol class="steps">
+        <li>
+          مساحة المنطقة المظللة =
+          <span class="formula">
+            مساحة القطاع − مساحة المثلث = ١٦π − ٣٢ سم²
+          </span>
+        </li>
+        <li>
+          بالتقريب π ≈ ٣٫١٤:
+          <span class="formula">
+            ١٦π ≈ ٥٠٫٢٤ ⇒ ١٦π − ٣٢ ≈ ١٨٫٢٤ سم²
+          </span>
+        </li>
+        <li>
+          لأقرب جزء من عشرة:
+          <span class="formula">
+            مساحة المنطقة المظللة ≈ ١٨٫٢ سم²
+          </span>
+        </li>
+      </ol>
+
+      <div class="answer-box">
+        الإجابة النهائية:
+        <strong>مساحة المنطقة المظللة ≈ ١٨٫٢ سم²</strong>.
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
